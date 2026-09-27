@@ -1,6 +1,6 @@
 # Tunnel 与进阶能力
 
-基础工作流见 [[SO-Reverse-Workflow|典型逆向工作流]]；本页覆盖公网访问、APK 内 SO、动态分析与特殊后端。
+基础工作流见 [典型逆向工作流](SO-Reverse-Workflow)；本页覆盖公网访问、APK 内 SO、动态分析与特殊后端。
 
 ## Cloudflare Tunnel：把手机服务暴露到公网
 
@@ -62,4 +62,4 @@ xanso_api(action=capabilities|status|fix_sections)
 
 ---
 
-回到：[[Home|教程首页]]
+回到：[教程首页](Home)

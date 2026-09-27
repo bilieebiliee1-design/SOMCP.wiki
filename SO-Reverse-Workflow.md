@@ -101,4 +101,4 @@ meta_info(action=batch, transactional=true, steps=[...])
 
 ---
 
-进阶：[[Tunnel-And-Advanced|Tunnel 与进阶能力]]
+进阶：[Tunnel 与进阶能力](Tunnel-And-Advanced)

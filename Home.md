@@ -13,10 +13,10 @@ SOMCP 是一个运行在 Android 手机上的**本地 SO 逆向 MCP 服务器**�
 
 | 页面 | 内容 | 适合谁 |
 | --- | --- | --- |
-| [[Quick-Start\|快速上手]] | 安装 APK、授权目录、启动 MCP 服务、权限与保活 | 首次使用者 |
-| [[MCP-Client-Setup\|连接 MCP 客户端]] | 端点地址、token 认证、adb 转发、lean 工具模式与工具发现 | 要把 SOMCP 接入 AI 客户端的人 |
-| [[SO-Reverse-Workflow\|典型逆向工作流]] | 打开 → 分析 → 搜索 → 编辑会话 → 补丁 → 校验 → 导出的完整流水线 | 做 SO 分析/补丁的人 |
-| [[Tunnel-And-Advanced\|Tunnel 与进阶能力]] | Cloudflare Tunnel、APK 内 SO、动态分析（unidbg/frida）、Blutter、APK MCP 桥接 | 需要公网访问或进阶后端的人 |
+| [快速上手](Quick-Start) | 安装 APK、授权目录、启动 MCP 服务、权限与保活 | 首次使用者 |
+| [连接 MCP 客户端](MCP-Client-Setup) | 端点地址、token 认证、adb 转发、lean 工具模式与工具发现 | 要把 SOMCP 接入 AI 客户端的人 |
+| [典型逆向工作流](SO-Reverse-Workflow) | 打开 → 分析 → 搜索 → 编辑会话 → 补丁 → 校验 → 导出的完整流水线 | 做 SO 分析/补丁的人 |
+| [Tunnel 与进阶能力](Tunnel-And-Advanced) | Cloudflare Tunnel、APK 内 SO、动态分析（unidbg/frida）、Blutter、APK MCP 桥接 | 需要公网访问或进阶后端的人 |
 
 ## 30 秒了解能力面
 

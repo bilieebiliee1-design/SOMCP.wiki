@@ -43,7 +43,7 @@ adb install app-arm64-v8a-release.apk
 
 ## 4. 验证服务正常
 
-连上客户端后（见 [[MCP-Client-Setup|连接 MCP 客户端]]）执行：
+连上客户端后（见 [连接 MCP 客户端](MCP-Client-Setup)）执行：
 
 ```text
 meta_info(action=health)
@@ -59,4 +59,4 @@ meta_info(action=health)
 
 ---
 
-下一步：[[MCP-Client-Setup|连接 MCP 客户端]]
+下一步：[连接 MCP 客户端](MCP-Client-Setup)
