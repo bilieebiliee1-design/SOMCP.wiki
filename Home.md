@@ -16,6 +16,10 @@ SOMCP 是一个运行在 Android 手机上的**本地 SO 逆向 MCP 服务器**�
 | [快速上手](Quick-Start) | 安装 APK、授权目录、启动 MCP 服务、权限与保活 | 首次使用者 |
 | [连接 MCP 客户端](MCP-Client-Setup) | 端点地址、token 认证、adb 转发、lean 工具模式与工具发现 | 要把 SOMCP 接入 AI 客户端的人 |
 | [典型逆向工作流](SO-Reverse-Workflow) | 打开 → 分析 → 搜索 → 编辑会话 → 补丁 → 校验 → 导出的完整流水线 | 做 SO 分析/补丁的人 |
+| [实战：一次完整的补丁流程](Patch-Walkthrough) | 跟做版：改字符串/改指令两条主线，从打开到导出一步步走 | 第一次动手打补丁的人 |
+| [工具速查表](Tool-Cheatsheet) | 40 个内置工具分组速查、关键参数与自动化纪律 | 所有人，尤其自动化/LLM 调用者 |
+| [Flutter AOT 分析](Flutter-Analysis) | Blutter 流程、版本边界、离线架构与能力速记 | 分析 Flutter 应用的人 |
+| [常见问题排查](Troubleshooting) | 连接、后端、服务、流程四类问题按现象排查 | 出问题的人（都会用上） |
 | [Tunnel 与进阶能力](Tunnel-And-Advanced) | Cloudflare Tunnel、APK 内 SO、动态分析（unidbg/frida）、Blutter、APK MCP 桥接 | 需要公网访问或进阶后端的人 |
 
 ## 30 秒了解能力面
