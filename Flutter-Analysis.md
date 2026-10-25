@@ -17,8 +17,8 @@ flutter_blutter(action=prune)      # 清理已结束的作业数据
 ## 版本边界（先看这个，免得白忙）
 
 - 只支持 **Android arm64-v8a** 的 Flutter AOT。
-- 正式发行版内置 **Flutter 3.44.2–3.44.7 / Dart 3.12.2** 的 Runner。
-- 其他版本返回**明确的不支持信息**，不会硬猜近似结果——这是刻意设计，「大概像」的分析比没有更害人。
+- 正式发行版内置 **Flutter 3.44.2–3.44.7 / Dart 3.12.2** 的 Runner。Runner 匹配按 快照哈希 > engine revision > Dart 版本 打分：Flutter 3.44.1（Dart 3.12.1）与 3.44.2–3.44.7 共享同一快照哈希，可经快照哈希命中。
+- 其他版本返回**明确的不支持信息**，不会硬猜近似结果——这是刻意设计，「大概像」的分析比没有更害人。错误体带 `supportedVersions` 与 `coverageHints`（指出应当用哪个 Flutter 版本重建 runner），不只是干巴巴一句「不支持」。
 - 「历史版本已索引」不等于「已支持」，只有发布清单里实测通过的项目才算数。
 
 具体兼容性规则（engine revision、snapshot hash、compressed pointers、分析模式等）见源码仓库 `docs/blutter-backend.md`。
@@ -65,6 +65,7 @@ flutter_blutter(action=result)
 | 支持我手上的 Flutter 3.7 / 3.19 老包吗 | 不支持，只内置 3.44.2–3.44.7 / Dart 3.12.2 |
 | 需要联网吗 | 不需要，全离线，不查任何在线数据库 |
 | 需要 root 吗 | 不需要 |
+| 大文件会 OOM 吗 | 解析走映射优先（mmap）+ 流式落盘，主进程堆峰值与库体积解耦；runner 结果文件上限 512 MiB，内存不足报 `INSUFFICIENT_MEMORY`，不会静默吞成无结果 |
 | 会被上传什么 | 什么都不会，`libapp.so`/`libflutter.so`/符号/结果都不出设备 |
 | 改过 engine 的自编版本 | 返回明确的不支持原因，不硬跑 |
 

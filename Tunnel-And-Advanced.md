@@ -34,7 +34,7 @@ dynamic_analyze_ai(function="JNI_OnLoad")   # 把寄存器/内存 dump/hook 记�
 两个后端的能力边界要分清楚：
 
 - **unidbg（模拟执行）**：无需真机。`emulate_call` / `emulate_dump` 及 `unidbg_session` / `unidbg_batch` / `unidbg_debug` / `unidbg_memory` 系列工具。**只有 64 位 ABI 完整可用**（32 位缺 `libunicorn.so`）；库缺失时 `system_control(action=status)` 的 `emulation.setup` 标注 `requires-extra-install`，`emulate_*` 返回 `EMULATOR_UNAVAILABLE` 并说明原因。
-- **frida（真机 hook）**：`frida_hook` / `frida_call` 通过 JS agent 挂钩目标函数。**frida-server / frida-gadget 不随 APK 内置**，需 root 设备单独安装；未就绪时 `dynamic_api(action=capabilities)` 的 `status.fridaAvailable` 如实返回 `false`。
+- **frida（真机 hook）**：`dynamic_api` 的 frida 族操作覆盖 `frida_status` / `frida_sessions` / `frida_open` / `frida_close` / `frida_hook` / `frida_call` / `frida_read` / `frida_write` / `frida_replace`（Interceptor.replace，替换体为 JS 片段）/ `frida_modules` / `frida_script`（agent 内 eval 任意 JS）/ `frida_backtrace`。**frida-server / frida-gadget 不随 APK 内置**，需 root 设备单独安装；未就绪时 `dynamic_api(action=capabilities)` 的 `status.fridaAvailable` 如实返回 `false`。frida-server 端口在设置「限制」页「Frida 端口」配置（默认 27042，1–65535），单次调用显式传 `port` 仍可覆盖。
 
 ## Flutter AOT 分析（Blutter）
 
@@ -51,13 +51,24 @@ dynamic_analyze_ai(function="JNI_OnLoad")   # 把寄存器/内存 dump/hook 记�
 
 ## 底层聚合网关
 
-大量底层 API 通过 4 个聚合网关 + capability registry 暴露，避免工具数量爆炸；`action=capabilities` 是各网关真实能力面来源（supported / partial / missing）：
+大量底层 API 通过聚合网关 + capability registry 暴露，避免工具数量爆炸。核心 4 个：
 
 ```text
 rizin_api(action=capabilities|command|analyze|functions|cfg|xrefs|search_bytes|crypto|esil|diff|asm|disasm)
 lief_api(action=capabilities|parse|list|patch_address|add_export|remove_symbol|build|fix_sections|report)
 unidbg_api(action=capabilities|status|call|dump)
 xanso_api(action=capabilities|status|fix_sections)
+```
+
+专项只读网关 6 个（`action=capabilities` 同样适用，`notCovered` 如实标注未实现项）：
+
+```text
+packer_api      # 加固/壳静态指纹（44 条厂商特征 + 段熵 + 入口异常）
+obfusc_api      # 控制流混淆检测 + deflatten 候选边重建
+antidebug_api   # 反调试/反 hook 三级证据
+import_api      # 导入符号→源库溯源（.gnu.version_r）
+jni_api         # JNI RegisterNatives 动态注册还原
+strdecrypt_api  # 加密字符串定位/试解（scan/decrypt/hints）
 ```
 
 ---

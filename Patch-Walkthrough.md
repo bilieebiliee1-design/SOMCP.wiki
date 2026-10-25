@@ -61,7 +61,7 @@ session_open
 edit_asm(dryRun=true, ...)   # 先试跑
 ```
 
-看 dryRun 返回的汇编结果和寻址，确认无误再去掉 dryRun 真正写入。两条纪律：
+看 dryRun 返回的汇编结果和寻址，确认无误再去掉 dryRun 真正写入。写前再跑一把 `patch_length_guard`，确认补丁长度对目标指令槽是 fits / fits_with_fill（附架构 nop 填充建议），而不是 too_long。两条纪律：
 
 1. 汇编补丁**不会自动搬移后续代码**——改变指令长度会踩坏后面的函数，所以要么等长覆盖，要么明确知道边界内安全。
 2. 改前先 `session_history(action=snapshot, label="改前存档")`，花不了几秒，救得了命。
@@ -70,6 +70,7 @@ edit_asm(dryRun=true, ...)   # 先试跑
 
 ```
 session_history(action=check)   # 会话完整性校验
+patch_apply_verify              # 应用后复核：入口/节表/重定位目标一致性与 W+X 增量（pass/warn/fail）
 diff_so                         # 逐条核对补丁记录与 byte diff，确认没有多余改动
 build_so                        # 构建
 ```

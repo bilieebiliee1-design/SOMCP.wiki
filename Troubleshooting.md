@@ -18,9 +18,9 @@ meta_info(action=errors)        # 错误码语义
 4. 不在同一局域网/网络不稳时，用 USB 端口转发最稳：`adb forward tcp:8000 tcp:8000`，然后连 `http://127.0.0.1:8000/mcp`。
 5. 公网访问不是手机自己能证明的，走 Cloudflare Tunnel（见 [Tunnel 与进阶能力](Tunnel-And-Advanced)）。
 
-### 工具列表很短，说好的 40 个呢？
+### 工具列表很短，说好的 84 个呢？
 
-默认 **lean 模式**只广告核心 + meta 工具，降低 LLM 初始化上下文成本。`tools/list` 返回的 `_meta.fullToolCount` 是内置总数；未广告的工具仍可直接调用，完整目录用 `meta_info(action=describe)` 发现。要关 lean 去设置页「工具暴露」。
+默认 **lean 模式**只广告核心、底层网关与 meta 工具，降低 LLM 初始化上下文成本。`tools/list` 返回的 `_meta.fullToolCount` 是内置总数；未广告的工具仍可直接调用，完整目录用 `meta_info(action=describe)` 发现。要关 lean 去设置页「工具暴露」。
 
 ### `SERVER_BUSY`
 
@@ -62,6 +62,20 @@ frida-server / frida-gadget **不随 APK 内置**，需要在已 root 设备上�
 你试图用 SOMCP 分析 SOMCP 自己的发布包（或让桥接工具这么干）。这是内置的自身产物保护，正常使用不会遇到——换别的目标。
 
 ## 服务与设备类
+
+### 弹窗「应用完整性校验失败」
+
+启动/运行中的完整性门禁命中威胁会弹这个窗，倒计时后退出。先看弹窗给出的具体原因（1.0.22 起按证据分支显示，不再笼统断言签名不一致）：
+
+- **签名不一致**：装的是重打包/非官方包，换官方 Release 包。
+- **签名一致但报运行环境风险**：环境探针命中——Xposed 系注入帧、ROM 级脱壳转储运行时（ArkOS/FART 系脱壳机）、/proc/self/maps 特征等。卸载对应模块或换干净环境。
+- **用了应用隐藏类工具**：应用列表探测被裁剪/拒答时按 fail-closed 报威胁（`package visibility probe failed`），关掉隐藏功能再启动。
+
+1.0.22 已修复两处正常设备误报（androidx 合并进 manifest 的 appComponentFactory、新版 ART 布局下的 CREATOR loader）。仍复现的，带 `system_control(action=status)` 输出与弹窗截图提 [issue](https://github.com/bilieebiliee1-design/SOMCP/issues)。
+
+### 应用内更新装错了架构
+
+1.0.22 起选包逻辑改为 ABI 定界 token 精确匹配（`x86` 不再落进 `x86_64`、`armeabi` 不再落进 `armeabi-v7a`），单包兜底只认名字里无 ABI 标记的通用包。仍装错说明版本太旧，先升到最新再重试更新。
 
 ### 服务跑一会儿就断
 

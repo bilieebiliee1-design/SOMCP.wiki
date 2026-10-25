@@ -91,6 +91,29 @@ meta_info(action=report, workspaceId="...", writeToFile=true)
 
 生成完整分析报告：ELF 统计、节区、动态符号、字符串、Rizin 函数、crypto 扫描和建议，可落盘到应用私有 reports 目录。
 
+## 一键深度分析与审计（可选支线）
+
+想跳过手动取证循环，或先判断目标加固/混淆状态时：
+
+```text
+static_analyze_ai      # AI 自动取证循环出结构化报告（dynamic_analyze_ai 的静态对等）
+agent_api(action=roles) # 子代理角色与工具白名单，独立上下文专职取证
+system_logs(action=snapshot)  # 远程读应用日志，排查工具报错
+```
+
+怀疑加固/混淆/反调试时，先跑只读网关拿证据再下判断：
+
+```text
+packer_api      # 壳与厂商标记、段熵、入口点异常
+obfusc_api      # CFF 扁平化检测；deflatten 重建候选真实边（只到候选，不当定论）
+antidebug_api   # 导入/字符串/detour 三级证据
+import_api      # 导入符号→源库溯源
+jni_api         # RegisterNatives 动态注册表还原
+strdecrypt_api  # 加密字符串定位与试解
+```
+
+30 项只读审计工具（ELF 结构/链接、JNI-NDK 画像、字符串与加密常量、补丁校验、APK 审计、证据清单）见 [工具速查表](Tool-Cheatsheet)。
+
 ## 批量流水线（事务模式）
 
 ```text

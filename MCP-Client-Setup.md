@@ -52,7 +52,7 @@ http://127.0.0.1:8000/mcp
 
 ## lean 工具模式与工具发现
 
-为降低 LLM 初始化上下文成本，SOMCP 默认 **lean 模式**：只暴露核心 + meta 工具，完整能力靠 `meta_info` 按需发现。
+为降低 LLM 初始化上下文成本，SOMCP 默认 **lean 模式**：只暴露核心、底层网关与 meta 工具，完整能力靠 `meta_info` 按需发现。
 
 ```text
 meta_info(action=help)          # 使用指引
@@ -65,7 +65,7 @@ meta_info(action=errors)        # 错误码语义
 meta_info(action=health)
 ```
 
-`tools/list` 返回的 `_meta.fullToolCount` 是当前内置工具总数（约 40 个）。
+`tools/list` 返回的 `_meta.fullToolCount` 是当前内置工具总数（84 个，分组见 [工具速查表](Tool-Cheatsheet)）。
 
 在设置页「工具暴露」里可以调整：lean tools 开关、自适应 lean、禁用工具列表、工具结果字符上限、工具调用频率限制。
 
